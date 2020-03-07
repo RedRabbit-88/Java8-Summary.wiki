@@ -1,0 +1,42 @@
+1. Predicate<T>
+   (1) Function Descriptor : <T> -> boolean
+   (2) 추상 메서드 : test(T t)
+   ex)
+   @FunctionalInterface
+   public interface Predicate<T> { // Functional Interface 선언
+       boolean test(T t);
+   }
+   // List와 Predicate를 파라미터로 받는 filter 메서드
+   public <T> List<T> filter(List<T> list, Predicate<T> p) {
+       List<T> results = new ArrayList<>();
+       for (T t : list) { // list 파라미터를 루프 돌며 작업 실행
+           if (p.test(t)) { // Predicate에 선언된 test 함수 실행 후 boolean 값 리턴
+               results.add(t);
+           }
+       }
+       return results;
+   }
+   // Predicate의 test 함수를 설정. 파라미터로 받은 String이 빈 값인지를 확인.
+   Predicate<String> nonEmptyStringPredicate = (String s) -> !s.isEmpty();
+   // String List인 listOfStrings를 루프 돌며 빈 값이 아닌 String만 모아서 리턴.
+   List<String> nonEmpty = filter(listOfStrings, nonEmptyStringPredicate);
+
+2. Consumer<T>
+   (1) Function Descriptor : <T> -> void
+   (2) 추상 메서드 : accept(T t)
+   ex)
+   @FunctionalInterface
+   public interface Consumer<T> { // Functional Interface 선언
+       boolean accept(T t);
+   }
+   // List와 Consumer를 파라미터로 받는 forEach 메서드
+   public <T> void forEach(List<T> list, Consumer<T> c) {
+       for (T t : list) { // list 파라미터를 루프 돌며 작업 실행
+           c.accept(t); // Consumer에 선언된 accept 함수 실행           
+       }
+   }
+   // List와 Consumer를 파라미터로 받는 forEach 메서드 실행
+   forEach(
+       Arrays.asList(1, 2, 3, 4, 5), // Integer Array
+       (Integer i) -> System.out.println(i) // Integer Array를 루프 돌며 출력하도록 람다로 accept 메서드 설정
+   );
