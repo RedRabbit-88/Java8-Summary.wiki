@@ -71,4 +71,32 @@
           > 예를 들어 함수형 인터페이스로 사용되는 걸 모르고 추상 메서드를 추가한다면 에러 발생!!
       (4) 명확하게 해당 인터페이스가 함수형 인터페이스임을 명시할 필요가 있음.
 
+   7) Predicate<T>
+      (1) Function Descriptor : <T> -> boolean
+      (2) 추상 메서드 : test(T t)
+      ex)
+      @FunctionalInterface
+      public interface Predicate<T> { // Functional Interface 선언
+          boolean test(T t);
+      }
+      // List와 Predicate를 파라미터로 받는 filter 메서드
+      public <T> List<T> filter(List<T> list, Predicate<T> p) {
+          List<T> results = new ArrayList<>();
+          for (T t : list) { // list 파라미터를 루프 돌며 작업 실행
+              if (p.test(t)) { // Predicate에 선언된 test 함수로 boolean 값 처리
+                  results.add(t);
+              }
+          }
+          return results;
+      }
+      // Predicate의 test 함수를 설정. 파라미터로 받은 String이 빈 값인지를 확인.
+      Predicate<String> nonEmptyStringPredicate = (String s) -> !s.isEmpty();
+      // String List인 listOfStrings를 루프 돌며 빈 값이 아닌 String만 모아서 리턴.
+      List<String> nonEmpty = filter(listOfStrings, nonEmptyStringPredicate);
+
+   8) Consumer<T>
+      (1) Function Descriptor : <T> -> void
+      (2) 추상 메서드 : accept(T t)
+      ex) 
+
 2. 메서드 참조 (Method Reference)
