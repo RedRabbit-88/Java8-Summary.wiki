@@ -26,7 +26,7 @@
    -- Java 8 기준
    inventory.sort(comparing(Apple::getColor).reversed().thenComparing(Apple::getWeight));
 
-2) 스트림(Stream) 처리가 가능해짐!
+2) 스트림(Stream)을 이용해서 간단하게!
    - Stream API로 작업이 훨씬 직관적이고 간결해짐. 마치 SQL과 같이!
    - 병렬 처리가 쉬워짐 (Synchronized 사용 불필요)
 
