@@ -10,16 +10,16 @@
 
 2. Predicate 조합
 
-   A. 반전 : negate()
+   A. negate() : 반전
       Predicate<Apple> notRedApple = redApple.negate();
       > redApple의 결과를 반전시킨 객체를 생성
 
-   B. 그리고 : and()
+   B. and() : 그리고
       Predicate<Apple> redAndHeavyApple = 
                        redApple.and(apple -> apple.getWeight() > 150);
       > redApple이면서 무게가 150 이상인 객체를 생성
 
-   C. 또는 : or()
+   C. or() : 또는
       Predicate<Apple> redAndHeavyAppleOrGreen = 
                        redApple.and(apple -> apple.getWeight() > 150)
                                .or(apple -> GREEN.equals(a.getColor()));
