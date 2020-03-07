@@ -1,0 +1,26 @@
+1. Comparator 조합
+
+   A. 역정렬 : reversed()
+      inventory.sort(Comparator.comparing(Apple::getWeight).reversed()); // Apple을 무게 내림차순으로 정렬
+
+   B. Comparator 연결 : thenComparing()
+      inventory.sort(Comparator.comparing(Apple::getWeight)  // Apple을 무게 오름차순으로 정렬(Default)
+               .reversed()                                   // 무게 내림차순으로 정렬
+               .thenComparing(Apple::getColor));             // 무게가 같으면 색깔 오름차순으로 정렬
+
+2. Predicate 조합
+
+   A. 반전 : negate()
+      Predicate<Apple> notRedApple = redApple.negate();
+      > redApple의 결과를 반전시킨 객체를 생성
+
+   B. 그리고 : and()
+      Predicate<Apple> redAndHeavyApple = 
+                       redApple.and(apple -> apple.getWeight() > 150);
+      > redApple이면서 무게가 150 이상인 객체를 생성
+
+   C. 또는 : or()
+      Predicate<Apple> redAndHeavyAppleOrGreen = 
+                       redApple.and(apple -> apple.getWeight() > 150)
+                               .or(apple -> GREEN.equals(a.getColor()));
+      > redApple이면서 무게가 150 이상인 객체 또는 색깔이 GREEN인 apple
