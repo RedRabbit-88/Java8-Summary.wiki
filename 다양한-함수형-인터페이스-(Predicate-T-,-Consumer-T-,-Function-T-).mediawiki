@@ -1,6 +1,7 @@
-1. Predicate<T>
-   (1) Function Descriptor : <T> -> boolean
-   (2) 추상 메서드 : test(T t)
+1. Predicate
+   (1) 함수 형식 : Predicate<T>
+   (2) Function Descriptor : <T> -> boolean
+   (3) 추상 메서드 : test(T t)
 
    @FunctionalInterface
    public interface Predicate<T> { // Functional Interface 선언
@@ -21,9 +22,10 @@
    // String List인 listOfStrings를 루프 돌며 빈 값이 아닌 String만 모아서 리턴.
    List<String> nonEmpty = filter(listOfStrings, nonEmptyStringPredicate);
 
-2. Consumer<T>
-   (1) Function Descriptor : <T> -> void
-   (2) 추상 메서드 : accept(T t)
+2. Consumer
+   (1) 함수 형식 : Consumer<T>
+   (2) Function Descriptor : <T> -> void
+   (3) 추상 메서드 : accept(T t)
 
    @FunctionalInterface
    public interface Consumer<T> { // Functional Interface 선언
@@ -41,9 +43,10 @@
        (Integer i) -> System.out.println(i) // Integer Array를 루프 돌며 출력하도록 람다로 accept 메서드 설정
    );
 
-3. Function<T, R>
-   (1) Function Descriptor : <T> -> <R>
-   (2) 추상 메서드 : apply(T t)
+3. Function
+   (1) 함수 형식 : Function<T, R>
+   (2) Function Descriptor : <T> -> <R>
+   (3) 추상 메서드 : apply(T t)
 
    @FunctionalInterface
    public interface Function<T, R> { // Functional Interface 선언
