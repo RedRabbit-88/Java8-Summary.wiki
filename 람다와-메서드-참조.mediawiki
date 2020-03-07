@@ -39,3 +39,17 @@
           >> 파라미터 없이 42를 리턴
       (5) (Apple a1, Apple a2) -> a1.getWeight() - a2.getWeight()
           >> Apple a1, a2의 weight를 비교하여 결과값을 반환. 보통 Comparator에서 사용.
+
+   4) 그래서 람다를 대체 어디다 쓰는데?
+      (1) 함수형 인터페이스(Functional Interface)에서 사용할 수 있다.
+          * 함수형 인터페이스?
+            > 하나의 추상 메서드(Abstract Method)만 있는 Interface
+            ex) Predicate<T>, Comparator<T>, Runnable, ActionListener, Callable, PrivilegedAction 등등
+            public interface Comparator<T> {
+                int compare(T t1, T t2);
+            }
+      (2) 람다 표현식을 함수형 인터페이스의 인스턴스로 취급 가능
+          > 쉽게 얘기해서 람다 표현식을 사용해서 함수형 인터페이스의 인스턴스를 생성 가능 하다는 거!
+          > 즉, 람다 표현식을 쓰는 순간 함수형 인터페이스를 쓰는 것과 동일!
+
+2. 메서드 참조 (Method Reference)
