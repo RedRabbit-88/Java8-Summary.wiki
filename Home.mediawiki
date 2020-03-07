@@ -2,7 +2,8 @@
 
 1) 동작 파라미터화
    - 람다를 통해 동작 파라미터화가 가능해짐
-   - 즉, 메서드를 파라미터로 전달이 가능
+     ex) (int x) -> x + 1 방식
+   - 메서드를 파라미터로 전달이 가능
 
    List<Apple> inventory = Arrays.asList(
                                    new Apple(160, Color.GREEN),
