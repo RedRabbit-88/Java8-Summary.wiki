@@ -1,0 +1,41 @@
+1. 람다 표현식
+   1) 람다는 익명함수를 간편하게 표현한 것.
+   * 람다의 특징
+     1) 익명 : 익명함수와 유사하게 별도의 메서드명이 없다.
+     2) 함수 : 메서드와 같이 특정 클래스에 종속되지 않는다. 함수로 취급됨.
+     3) 전달 : 람다는 메서드 인수로 전달되거나 변수로 저장할 수 있다.
+     4) 간결성 : 익명 클래스처럼 복잡한 코드를 안 써도 된다.
+
+   -- Java 7 기준 코드
+   Comparator<Apple> byWeight = new Comparator<Apple>() {
+       public int compare(Apple a1, Apple a2) {
+           return a1.getWeight() - a2.getWeight();
+       }
+   }
+
+   -- Java 8 기준 코드 (람다 표현식)
+   Comparator<Apple> byWeight = (Apple a1, Apple a2) -> a1.getWeight() - a2.getWeight();
+   Comparator<Apple> byWeight = (a1, a2) -> a1.getWeight() - a2.getWeight();
+   >> Comapartor<Apple>에서 Generic Type을 Apple로 명시했으므로 (a1, a2)에서 Apple 클래스는 생략 가능하다.
+
+   2) 람다의 구성
+      (Apple a1, Apple a2) -> a1.getWeight() - a2.getWeight();
+         파라미터 리스트  화살표         람다 바디
+      (1) 파라미터 리스트 : Comparator 익명클래스 compare의 파라미터
+      (2) 화살표 : 람다 표현식에서 파라미터 리스트와 람다 바디를 구분
+      (3) 람다 바디 : 람다의 리턴값에 해당하는 표현식. (위 케이스에서는 별도 반환값 없음(void))
+
+   3) 람다 표현식 예시
+      (1) (String s) -> s.length()
+           >> s의 length값을 리턴
+      (2) (Apple a) -> a.getWeight > 150
+          >> Apple a의 weight가 150 이상인지 확인하여 boolean값을 반환
+      (3) (int x, int y) -> {
+              System.out.println("Result:");
+              System.out.println(x + y);
+          }
+          >> int x, y를 파라미터로 받아 값을 출력. 별도의 리턴값은 없음
+      (4) () -> 42
+          >> 파라미터 없이 42를 리턴
+      (5) (Apple a1, Apple a2) -> a1.getWeight() - a2.getWeight()
+          >> Apple a1, a2의 weight를 비교하여 결과값을 반환. 보통 Comparator에서 사용.
