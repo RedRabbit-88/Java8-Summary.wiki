@@ -71,4 +71,38 @@
           > 예를 들어 함수형 인터페이스로 사용되는 걸 모르고 추상 메서드를 추가한다면 에러 발생!!
       (4) 명확하게 해당 인터페이스가 함수형 인터페이스임을 명시할 필요가 있음.
 
+    * 주의사항!
+      - 람다는 정적/인스턴스/지역(Static/Instance/Local) 변수(variable)를 모두 사용할 수 있다.
+      - 다만 지역 변수의 경우 final이거나 1번만 값을 할당한 변수만 사용 가능하다.
+      int portNumber = 1000;
+      Runnable r = () -> System.out.println(portNumber);
+      portNumber = 2000; // Error 발생!!
+
 2. 메서드 참조 (Method Reference)
+
+    inventory.sort((a1, a2) -> a1.getWeight() - a2.getWeight());  // 람다 표현식
+    inventory.sort(Comparator.comparing(Apple::getWeight));       // 메서드 참조
+    * 메서드 참조를 왜 사용할까??
+    -> 확연히 좋아지는 가독성!!
+
+    1) 메서드 참조 방법 3가지
+       (1) 정적 메서드 참조 (Static method reference)
+           Integer::parseInt
+           // 람다 표현식
+           ToIntFunction<String> stringToInt = (String s) -> Integer.parseInt(s);
+           // 메서드 참조
+           ToIntFunction<String> stringToInt = Integer::parseInt;
+
+       (2) 다양한 형식의 인스턴스 메서드 참조 (Instance method reference)
+           String::length
+           // 람대 표현식
+           BiPredicate<List<String> String> contains = (list, element) -> list.contains(element);
+           // 메서드 참조
+           BiPredicate<List<String> String> contains = List::contains;
+
+       (3) 기존 객체의 인스턴스 메서드 참조
+           Getter/Setter
+           // 람대 표현식
+           Predicate<String> startsWithNumber = (s) -> this.startWithNumber(s);
+           // 메서드 참조
+           Predicate<String> startsWithNumber = this::startWithNumber;
