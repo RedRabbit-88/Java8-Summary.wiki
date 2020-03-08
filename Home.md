@@ -1,1 +1,1 @@
-Welcome to the Java8-Summary wiki!
+Java 8 변경점 및 주요 내용 정리
